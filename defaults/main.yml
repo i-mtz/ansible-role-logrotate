@@ -20,3 +20,5 @@ logrotate_group: "{{ _logrotate_group[ansible_distribution] | default(_logrotate
 # Set the state of the service
 logrotate_service_state: "started"
 logrotate_service_enabled: true
+
+logrotate_systemd_timer_path: /etc/systemd/system/

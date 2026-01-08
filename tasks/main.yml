@@ -42,6 +42,12 @@
   loop_control:
     label: "{{ item.name }}"
 
+- name: Run tasks needed to handle hourly log rotation if enabled
+  include_tasks: hourly_tasks.yml
+  loop: "{{ logrotate_entries }}"
+  when:
+    - item.frequency == "hourly"
+
 - name: Start logrotate
   ansible.builtin.service:
     name: "{{ logrotate_service }}"

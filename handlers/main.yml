@@ -1,0 +1,10 @@
+---
+- name: systemd daemon reload
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: logrotate timer restart
+  ansible.builtin.systemd:
+    name: logrotate.timer
+    state: restarted
+    enabled: true

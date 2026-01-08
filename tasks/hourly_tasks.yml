@@ -1,0 +1,22 @@
+---
+
+- name: Setup the systemd timer for logrotate
+  ansible.builtin.template:
+    src: "logrotate.timer.j2"
+    dest: "{{ logrotate_systemd_timer_path }}/logrotate.timer"
+    mode: "0644"
+    owner: "root"
+    group: "root"
+  notify:
+    - systemd daemon reload
+    - logrotate timer restart
+
+- name: Enable systemd timer for logrotate
+  ansible.builtin.systemd:
+    name: logrotate.timer
+    state: started
+    enabled: true
+
+#- name: systemd daemon reload
+#  ansible.builtin.systemd:
+#    daemon_reload: true
